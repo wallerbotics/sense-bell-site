@@ -8,7 +8,7 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="SenseBell · Timbre inteligente con pulsera háptica">
 <meta property="og:description" content="ESP32-CAM, ESP32, ESP8266, Python, Firebase y React Native en un solo sistema.">
-<meta property="og:image" content="img/app-screens.png">
+<meta property="og:image" content="https://wallerbotics.github.io/sense-bell-site/img/v2-render.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -34,10 +34,23 @@
   nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
   .brand{display:flex;align-items:center;gap:10px;font-family:"Exo 2";font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none}
   .brand svg{width:26px;height:26px}
-  nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0}
+  nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0}
   nav ul a{color:#d6f1f3;text-decoration:none;font-size:.92rem;font-weight:500}
   nav ul a:hover{color:#fff}
-  @media(max-width:760px){nav ul{display:none}}
+  .burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;border-radius:10px;position:relative}
+  .burger:hover{background:rgba(255,255,255,.12)}
+  .burger span{position:absolute;left:12px;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+  .burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+  nav.open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+  nav.open .burger span:nth-child(2){opacity:0}
+  nav.open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
+  @media(max-width:980px){
+    .burger{display:block}
+    nav ul{position:absolute;left:0;right:0;top:60px;flex-direction:column;gap:0;margin:0;padding:8px 24px 20px;background:rgba(0,95,102,.98);box-shadow:0 18px 30px -18px rgba(0,0,0,.5);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+    nav.open ul{opacity:1;transform:none;visibility:visible}
+    nav ul a{display:block;padding:13px 0;font-size:1.05rem;border-bottom:1px solid rgba(255,255,255,.1)}
+    nav ul li:last-child a{border-bottom:0}
+  }
 
   /* hero */
   .hero{background:radial-gradient(1200px 500px at 85% -10%,#22c3cc 0%,transparent 60%),linear-gradient(160deg,var(--teal) 0%,var(--teal-d) 55%,var(--teal-dd) 100%);color:#fff;position:relative;overflow:hidden}
@@ -51,7 +64,9 @@
   .btn.p{background:#fff;color:var(--teal-d)}
   .btn.s{border:1.5px solid rgba(255,255,255,.6);color:#fff}
   .btn:hover{transform:translateY(-1px)}
-  .hero-img{border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);border:4px solid rgba(255,255,255,.2)}
+  .hero-img{border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);border:4px solid rgba(255,255,255,.2);width:100%}
+  .hero-fig{margin:0;position:relative}
+  .hero-fig span{position:absolute;left:16px;bottom:16px;background:rgba(3,69,75,.85);color:#fff;font-size:.78rem;font-weight:600;padding:6px 10px;border-radius:8px;letter-spacing:.03em}
   .stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:18px 30px;margin-top:36px}@media(max-width:520px){.stats{grid-template-columns:repeat(2,auto)}}
   .stats b{display:block;font-family:"Exo 2";font-size:1.7rem;font-weight:800}
   .stats span{font-size:.85rem;color:#bfe7ea}
@@ -117,7 +132,7 @@
   table.pins{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:auto}
   .pins th,.pins td{text-align:left;padding:7px 10px;border-top:1px solid var(--line)}
   .pins th{font-weight:600;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;background:var(--bg)}
-  .pins td:last-child{font-family:"JetBrains Mono",monospace;color:var(--teal-d)}
+  .pins td:not(:first-child){font-family:"JetBrains Mono",monospace;color:var(--teal-d)}
   .dev .repo{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;margin-top:14px;text-decoration:none}
   .dev .repo:hover{text-decoration:underline}
   .dev.wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr}
@@ -145,6 +160,44 @@
   footer{background:var(--teal-dd);color:#bfe3e6;padding:40px 0;font-size:.9rem}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
   footer a{color:#fff}
+
+  /* concepto */
+  .senses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sense{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+  .sense .big{font-family:"Exo 2";font-weight:800;font-size:1.5rem;color:var(--teal-d);display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .sense .big svg{width:28px;height:28px}
+  .sense p{margin:0;color:var(--muted);font-size:.94rem}
+  .quote{margin:32px 0 0;padding:22px 26px;border-left:4px solid var(--teal);background:var(--teal-l);border-radius:0 var(--r) var(--r) 0;font-size:1.05rem;color:var(--teal-dd)}
+  @media(max-width:860px){.senses{grid-template-columns:1fr}}
+
+  .figs2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+  .figs2 figure img{background:#fff}
+  @media(max-width:760px){.figs2{grid-template-columns:1fr}}
+
+  .big-shot{margin-top:36px}
+  .big-shot img{background:var(--teal)}
+  .stt{display:grid;grid-template-columns:1fr 280px;gap:36px;align-items:center;margin-top:36px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+  .stt h3{font-size:1.5rem;color:var(--navy);margin-bottom:10px}
+  .stt p{color:var(--muted);margin:0 0 10px}
+  .stt img{border-radius:28px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4);background:var(--teal)}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .langs span{font-size:.8rem;font-weight:600;background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  @media(max-width:760px){.stt{grid-template-columns:1fr}.stt img{max-width:260px;margin:0 auto}}
+
+  /* diseño */
+  .design{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .reasons{list-style:none;padding:0;margin:0;counter-reset:r}
+  .reasons li{counter-increment:r;display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+  .reasons li::before{content:counter(r,decimal-leading-zero);font-family:"Exo 2";font-weight:800;color:var(--teal);font-size:1.1rem;min-width:28px}
+  .reasons b{display:block}
+  .reasons small{color:var(--muted);font-size:.9rem}
+  .design figure img{background:var(--teal)}
+  .versions{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:36px}
+  .versions figure img{background:#fff}
+  .final{margin-top:20px}
+  .final img{background:var(--teal)}
+  .vtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--teal);padding:3px 8px;border-radius:6px;margin-right:8px}
+  @media(max-width:860px){.design,.versions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -155,9 +208,12 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M2 8c0-2.2.7-4.3 2-6"/><path d="M22 8a10 10 0 0 0-2-6"/></svg>
       SenseBell
     </a>
-    <ul>
+    <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <ul id="menu">
+      <li><a href="#concepto">Concepto</a></li>
       <li><a href="#como-funciona">Cómo funciona</a></li>
       <li><a href="#app">App</a></li>
+      <li><a href="#diseno">Diseño</a></li>
       <li><a href="#dispositivos">Dispositivos</a></li>
       <li><a href="#stack">Stack</a></li>
       <li><a href="#repos">Repositorios</a></li>
@@ -168,7 +224,7 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Proyecto IoT · 2025</span>
+      <span class="eyebrow">Internet de los Sentidos · V2.0</span>
       <h1>SenseBell</h1>
       <p class="lead">Un timbre inteligente que reconoce quién está en la puerta y te avisa con una vibración en la muñeca, aunque no escuches el timbre. La cámara identifica al visitante, el sistema le asigna una prioridad y la pulsera vibra con un patrón distinto para cada nivel.</p>
       <div class="btns">
@@ -182,9 +238,25 @@
         <div><b>1</b><span>app iOS · Android · Web</span></div>
       </div>
     </div>
-    <img class="hero-img" src="img/app-screens.png" alt="Tres pantallas de la app SenseBell: menú lateral, lista de visitantes recientes y transmisión en vivo de la cámara" width="781" height="438">
+    <figure class="hero-fig"><img class="hero-img" src="img/v2-render.jpg" alt="Render de SenseBell V2.0: la pulsera háptica y el timbre con cámara, botón amarillo e indicador de batería" width="630" height="440"><span>Pulsera + timbre · V2.0</span></figure>
   </div>
 </header>
+
+<section class="alt" id="concepto">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Concepto</span>
+      <h2>Más que IoT: Internet de los Sentidos</h2>
+      <p>El Internet de los Sentidos es el paso siguiente al Internet de las Cosas: la tecnología estimula y emula los sentidos humanos para que la experiencia sea más inmersiva e intuitiva. SenseBell convierte lo que pasa en la puerta en sensaciones que se sienten en el cuerpo.</p>
+    </div>
+    <div class="senses">
+      <div class="sense"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Tacto</div><p>Cada visitante tiene una prioridad y cada prioridad tiene su propio patrón de vibración en la pulsera. Así se sabe quién llegó sin mirar el celular.</p></div>
+      <div class="sense"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Vista</div><p>La visión artificial detecta el rostro y lo compara con los visitantes registrados, para responder distinto según quién toque el timbre.</p></div>
+      <div class="sense"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>Oído</div><p>Lo que dice el visitante se transcribe y aparece en la app. Funciona aunque no se escuche la voz.</p></div>
+    </div>
+    <p class="quote">Las prioridades se pueden organizar por familia, amistades o delivery, entre otras. El resultado es una especie de <b>sinestesia digital</b>: un sonido en la puerta se convierte en un patrón que se siente en la muñeca.</p>
+  </div>
+</section>
 
 <section id="como-funciona">
   <div class="wrap">
@@ -205,6 +277,10 @@
       <div><span class="wave mid"><i></i><i></i><i></i><i></i></span><span><b>Prioridad media</b><small>Pulsos de 350 ms</small></span></div>
       <div><span class="wave lo"><i></i><i></i><i></i><i></i></span><span><b>Prioridad baja</b><small>Pulsos de 200 ms</small></span></div>
     </div>
+    <div class="figs2">
+      <figure><img src="img/arquitectura.jpg" alt="Diagrama de arquitectura: el visitante toca el timbre, la ESP32 manda video a la app React Native, Python guarda registros en Firebase y la app consulta usuarios y visitantes" loading="lazy" width="968" height="380"><figcaption>Arquitectura: ESP32, Python, Firebase y la app.</figcaption></figure>
+      <figure><img src="img/flujo-reconocimiento.jpg" alt="Flujo de reconocimiento: cámara, foto subida o pulsador generan una imagen; Python detecta y codifica el rostro, lo compara con Firebase y decide si abrir" loading="lazy" width="990" height="382"><figcaption>Tres entradas ponen en marcha el sistema: el pulsador, la imagen de la cámara y la voz.</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -223,14 +299,50 @@
       <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg></div><h3>Simulador</h3><p>Prueba de los tres niveles de vibración y control remoto del motor de la pulsera.</p></div>
       <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Ajustes</h3><p>Foto de perfil, preferencias de notificación y vibración del teléfono.</p></div>
     </div>
+    <figure class="big-shot"><img src="img/app-screens.jpg" alt="Tres pantallas de la app: menú lateral con perfil de ejemplo, lista de visitantes recientes y transmisión en vivo con botón de flash" loading="lazy" width="1400" height="793"><figcaption>Menú, visitantes recientes y cámara en vivo con control de flash.</figcaption></figure>
     <div class="shots">
       <figure><img src="img/registro-visitantes.jpg" alt="Pantalla de registro de visitantes con selector de prioridad, junto a la ventana de reconocimiento facial que identifica el rostro" loading="lazy" width="948" height="413"><figcaption>Registro de un visitante con su prioridad y reconocimiento del rostro en la ESP32-CAM.</figcaption></figure>
       <figure><img src="img/reconocimiento-firebase.jpg" alt="Ventana de reconocimiento facial por webcam junto a Firebase Realtime Database con priority_medium en true" loading="lazy" width="1363" height="797"><figcaption>Al reconocer un rostro, Python escribe la prioridad en <code>/doorbell</code> de Firebase.</figcaption></figure>
     </div>
+    <div class="stt">
+      <div>
+        <span class="kicker">IA de reconocimiento de voz</span>
+        <h3>Lo que dice el visitante, en texto</h3>
+        <p>El micrófono INMP441 graba muestras cuando alguien habla. La ESP32 las envía por WiFi a Google Speech-to-Text, que reconoce más de 100 idiomas con sus acentos, y la transcripción aparece en la app al instante.</p>
+        <p>El reconocimiento facial lo hace un servidor en Python con OpenCV, NumPy y <code>face_recognition</code>: codifica los rasgos biométricos del rostro y los compara con los visitantes guardados en la base de datos.</p>
+        <div class="langs"><span>Español</span><span>English</span><span>Deutsch</span><span>Português</span><span>Français</span><span>+100</span></div>
+      </div>
+      <img src="img/transcripcion.jpg" alt="Pantalla de transcripción de la app con frases en español, alemán, inglés, portugués y francés" loading="lazy" width="495" height="980">
+    </div>
   </div>
 </section>
 
-<section id="dispositivos">
+<section id="diseno">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Diseño físico</span>
+      <h2>Pensado para impresión 3D</h2>
+      <p>Las carcasas del timbre y de la pulsera se diseñaron desde el principio para imprimirse en 3D.</p>
+    </div>
+    <div class="design">
+      <ol class="reasons">
+        <li><span><b>Moldeabilidad</b><small>Formas a medida para cada placa, batería y botón.</small></span></li>
+        <li><span><b>Económico</b><small>Cada pieza cuesta muy poco de material.</small></span></li>
+        <li><span><b>Ecológico</b><small>Se imprime solo lo necesario, sin moldes.</small></span></li>
+        <li><span><b>Tiempo</b><small>Iteraciones rápidas entre una versión y la siguiente.</small></span></li>
+        <li><span><b>Personalización</b><small>Colores, logo y tamaño a gusto de cada usuario.</small></span></li>
+      </ol>
+      <figure><img src="img/diseno-3d.jpg" alt="Modelos 3D del timbre y la pulsera, y vista interior del timbre con la placa y la batería" loading="lazy" width="630" height="660"><figcaption>Modelado del timbre, la pulsera y el interior del timbre.</figcaption></figure>
+    </div>
+    <div class="versions">
+      <figure><img src="img/pulsera-v1.jpg" alt="Primera versión de la pulsera en CAD: carcasa curva con switch rojo, correa y vista despiezada" loading="lazy" width="1044" height="436"><figcaption><span class="vtag">V1</span>Primera versión de la pulsera.</figcaption></figure>
+      <figure><img src="img/pulsera-v2.jpg" alt="Segunda versión de la pulsera en CAD con logo Haptic Bell, indicador de batería y vista despiezada" loading="lazy" width="872" height="440"><figcaption><span class="vtag">V2</span>Segunda versión, con indicador de batería.</figcaption></figure>
+    </div>
+    <figure class="final"><img src="img/diseno-final.jpg" alt="Renders del diseño final: pulsera negra con correa, timbre con cámara y botón amarillo, y soporte de pared" loading="lazy" width="1600" height="730"><figcaption><span class="vtag">Final</span>Diseño final: pulsera, timbre y soporte de pared.</figcaption></figure>
+  </div>
+</section>
+
+<section class="alt" id="dispositivos">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Hardware y firmware</span>
@@ -290,10 +402,11 @@
             <li>Hay una versión alternativa en la que la placa manda el audio por serie y Python genera el WAV.</li>
           </ul>
           <table class="pins">
-            <tr><th>INMP441</th><th>ESP32</th></tr>
-            <tr><td>SCK (BCLK)</td><td>GPIO 26</td></tr>
-            <tr><td>WS (LRC)</td><td>GPIO 22</td></tr>
-            <tr><td>SD (DIN)</td><td>GPIO 35</td></tr>
+            <tr><th>INMP441</th><th>Voz a texto</th><th>Captura</th></tr>
+            <tr><td>SCK (BCLK)</td><td>GPIO 26</td><td>GPIO 26</td></tr>
+            <tr><td>WS (LRC)</td><td>GPIO 22</td><td>GPIO 25</td></tr>
+            <tr><td>SD (DIN)</td><td>GPIO 35</td><td>GPIO 33</td></tr>
+            <tr><td>VDD · GND · L/R</td><td>3,3 V · GND · GND</td><td>3,3 V · GND · GND</td></tr>
           </table>
           <a class="repo" href="https://github.com/wallerbotics/Speech_To_Text_ESP32">wallerbotics/Speech_To_Text_ESP32 →</a>
         </div>
@@ -346,7 +459,7 @@
   </div>
 </section>
 
-<section class="alt" id="stack">
+<section id="stack">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Stack</span>
@@ -361,7 +474,7 @@
   </div>
 </section>
 
-<section id="repos">
+<section class="alt" id="repos">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Código</span>
@@ -385,5 +498,15 @@
   </div>
 </footer>
 
+<script>
+  (function(){
+    var nav=document.querySelector('nav'),b=nav.querySelector('.burger');
+    function set(o){nav.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');}
+    b.addEventListener('click',function(){set(!nav.classList.contains('open'));});
+    nav.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+    document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
+  })();
+</script>
 </body>
 </html>
