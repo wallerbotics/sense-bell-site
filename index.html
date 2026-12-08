@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
   :root{
     --teal:#008f99; --teal-d:#006b73; --teal-dd:#03454b; --teal-l:#e0f4f5;
@@ -286,7 +287,8 @@
   figcaption{color:var(--muted)}
   /* imágenes con fondo blanco: un poco menos de brillo */
   figure img,.dev img,.hero-img{filter:brightness(.92) saturate(.95)}
-  .figs2 figure img,.diagrams figure img,.versions figure img{background:#e9e6df;filter:brightness(.86) sepia(.06)}
+  .figs2 figure img,.versions figure img{background:#e9e6df;filter:brightness(.86) sepia(.06)}
+  .diagrams figure img{filter:brightness(.94) saturate(.95)}
   .big-shot img,.design figure img,.final img{background:transparent}
   code{color:#e9c27c}
 
@@ -296,10 +298,62 @@
 
   footer{background:rgba(8,18,19,.6);border-top:1px solid var(--line);color:var(--muted)}
   footer a{color:var(--ink)}
+
+  /* ===== Animaciones ===== */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:30;background:linear-gradient(90deg,#2bb3a8,var(--lilac));pointer-events:none}
+  nav{transition:box-shadow .3s,background .3s}
+  nav.scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.7);background:rgba(15,28,29,.75)}
+  .brand svg path:nth-child(n+3){animation:ring 2.6s ease-in-out infinite;transform-origin:12px 8px}
+  .brand svg path:nth-child(3),.brand svg path:nth-child(4){animation-delay:.15s}
+  .brand svg path:nth-child(5),.brand svg path:nth-child(6){animation-delay:.35s}
+  @keyframes ring{0%,55%,100%{opacity:1}70%{opacity:.25}85%{opacity:1}}
+  .brand:hover svg{animation:swing .8s ease-in-out}
+  @keyframes swing{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(6deg)}80%{transform:rotate(-3deg)}}
+  .brand svg{transform-origin:50% 10%}
+
+  html.js .hero .wrap > div > *{opacity:0;transform:translateY(18px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+  html.js .hero .wrap > div > *:nth-child(2){animation-delay:.08s}
+  html.js .hero .wrap > div > *:nth-child(3){animation-delay:.18s}
+  html.js .hero .wrap > div > *:nth-child(4){animation-delay:.28s}
+  html.js .hero .wrap > div > *:nth-child(5){animation-delay:.38s}
+  html.js .hero-fig{opacity:0;animation:rise 1s .25s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .hero-fig img{animation:float 7s ease-in-out 1.3s infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  html.js .rv{opacity:0;translate:0 28px;scale:.985;filter:blur(6px)}
+  html.js .rv.in{opacity:1;translate:none;scale:none;filter:none}
+  html.js .rv{transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),scale .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter .8s var(--d,0s),transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+  html.js .step + .step::before{transform:scaleX(0);transform-origin:0 50%;transition:transform .6s ease var(--d,0s)}
+  html.js .step.in + .step.in::before{transform:scaleX(1)}
+
+  .step,.f,.sense,.dev,.stack div,.repos a,.prio div,figure{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s,opacity .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+  .step:hover,.f:hover,.sense:hover,.stack div:hover,.prio div:hover{transform:translateY(-4px);border-color:rgba(92,199,192,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 26px 50px -28px rgba(43,179,168,.45)}
+  figure:hover{border-color:rgba(185,163,240,.35)}
+  figure img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+  figure:hover img{transform:scale(1.025)}
+  .f .ic,.step .n{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .f:hover .ic{transform:rotate(-8deg) scale(1.08)}
+  .step:hover .n{transform:scale(1.12)}
+  .btn{transition:transform .2s,box-shadow .3s,background .3s}
+  .btn.p:hover{box-shadow:0 14px 34px -10px rgba(43,179,168,.75)}
+  .tx li{transition:background .3s}
+  .tx li:hover{background:rgba(255,255,255,.04)}
+  html.js .tx.rv li{opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s}
+  html.js .tx.rv.in li{opacity:1;transform:none}
+  .tx li:nth-child(2){transition-delay:.12s}.tx li:nth-child(3){transition-delay:.24s}.tx li:nth-child(4){transition-delay:.36s}.tx li:nth-child(5){transition-delay:.48s}
+
+  @media(prefers-reduced-motion:reduce){
+    .progress{display:none}
+    html.js .rv,html.js .hero .wrap > div > *,html.js .hero-fig,html.js .tx.rv li{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important;animation:none!important}
+    .brand svg path,.hero-fig img{animation:none!important}
+    html.js .step + .step::before{transform:none}
+  }
 </style>
 </head>
 <body>
 
+<div class="progress" aria-hidden="true"></div>
 <nav>
   <div class="wrap">
     <a class="brand" href="#top">
@@ -551,9 +605,9 @@
     </div>
 
     <div class="diagrams">
-      <figure><img src="img/conexiones-timbre.jpg" alt="Doorbell wiring diagram: ESP32-CAM, FTDI, switch, charging module, 5V step-up, 3.7V battery, battery display and push button" loading="lazy" width="792" height="438"><figcaption>Doorbell wiring: ESP32-CAM, FTDI, charging, step-up and battery.</figcaption></figure>
-      <figure><img src="img/conexiones-pulsera.jpg" alt="Wristband wiring diagram: ESP32, vibration motor, switch, charging module, 5V step-up, battery, battery display and push button" loading="lazy" width="786" height="446"><figcaption>Wristband wiring: ESP32, vibration motor and power.</figcaption></figure>
-      <figure style="grid-column:1/-1;max-width:640px;justify-self:center"><img src="img/conexiones-inmp441.jpg" alt="INMP441 microphone wired to an ESP32 DevKit" loading="lazy" width="1006" height="709" style="background:#fff"><figcaption>INMP441 microphone connected to an ESP32 DevKit over I2S.</figcaption></figure>
+      <figure><img src="img/conexiones-timbre.jpg" alt="Doorbell wiring diagram: ESP32-CAM, FTDI, switch, charging module, 5V step-up, 3.7V battery, battery display and push button" loading="lazy" width="1400" height="788"><figcaption>Doorbell wiring: ESP32-CAM, FTDI, charging, step-up and battery.</figcaption></figure>
+      <figure><img src="img/conexiones-pulsera.jpg" alt="Wristband wiring diagram: ESP32, vibration motor, switch, charging module, 5V step-up, battery, battery display and push button" loading="lazy" width="1400" height="788"><figcaption>Wristband wiring: ESP32, vibration motor and power.</figcaption></figure>
+      <figure style="grid-column:1/-1"><img src="img/conexiones-inmp441.jpg" alt="Slide: INMP441 microphone wired to an ESP32 DevKit, with a pin table (SCK GPIO 26, WS GPIO 25, SD GPIO 33)" loading="lazy" width="1400" height="788"><figcaption>INMP441 microphone connected to an ESP32 DevKit over I2S, with its pin table.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -605,6 +659,38 @@
     nav.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){set(false);});});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
     document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
+  })();
+</script>
+<script>
+  (function(){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nav=document.querySelector('nav'),bar=document.querySelector('.progress');
+    function onScroll(){
+      var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+      if(bar)bar.style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
+      nav.classList.toggle('scrolled',h.scrollTop>8);
+    }
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+    var sel='.sec-head,.step,.prio>div,.sense,.quote,.f,.big-shot,.shots>figure,.figs2>figure,.stt,.tx,.reasons li,.design>figure,.versions>figure,.final,.dev,.diagrams>figure,.stack>div,.repos>a';
+    var els=[].slice.call(document.querySelectorAll(sel));
+    els.forEach(function(el){
+      el.classList.add('rv');
+      var sib=[].slice.call(el.parentNode.children).filter(function(c){return c.matches(sel)});
+      el.style.setProperty('--d',(Math.min(sib.indexOf(el),6)*0.08)+'s');
+    });
+    if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});}
+    else{
+      var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+      els.forEach(function(el){io.observe(el)});
+    }
+
+    // Contadores del hero
+    [].slice.call(document.querySelectorAll('.stats b')).forEach(function(b,i){
+      var end=parseInt(b.textContent,10);if(reduce||!end)return;
+      b.textContent='0';var t0=null,dur=900+i*150;
+      setTimeout(function(){requestAnimationFrame(function step(t){t0=t0||t;var p=Math.min((t-t0)/dur,1);b.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);});},500+i*100);
+    });
   })();
 </script>
 </body>
