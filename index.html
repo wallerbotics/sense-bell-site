@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1c1d">
 <title>SenseBell · Smart doorbell with a haptic wristband</title>
 <meta name="description" content="SenseBell: a smart doorbell with ESP32-CAM, face recognition in Python, Firebase, a React Native app and a haptic wristband built on ESP32/ESP8266.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -219,6 +220,82 @@
   .final img{background:var(--teal)}
   .vtag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--teal);padding:3px 8px;border-radius:6px;margin-right:8px}
   @media(max-width:860px){.design,.versions{grid-template-columns:1fr}}
+
+  /* ===== Tema suave: oscuro cálido + vidrio líquido ===== */
+  :root{
+    color-scheme:dark;
+    --bg:#0f1c1d; --ink:#ebe5d9; --muted:#a8b2ab; --navy:#f2ece0;
+    --card:rgba(255,255,255,.045); --line:rgba(235,229,217,.10); --mist:rgba(235,229,217,.07);
+    --teal:#1a9a9f; --teal-d:#5cc7c0; --teal-dd:#0b2c2f; --teal-l:rgba(43,179,168,.14);
+    --lilac:#b9a3f0; --r:22px;
+  }
+  html{background:var(--bg)}
+  body{background:transparent;position:relative;isolation:isolate}
+  body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(38vmax 30vmax at 12% 18%,rgba(26,154,159,.30),transparent 62%),
+      radial-gradient(34vmax 28vmax at 88% 30%,rgba(150,120,230,.20),transparent 62%),
+      radial-gradient(40vmax 32vmax at 70% 90%,rgba(26,154,159,.18),transparent 62%),
+      radial-gradient(30vmax 26vmax at 20% 85%,rgba(185,163,240,.12),transparent 62%);
+    filter:blur(20px);animation:drift 38s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-3vmax,2vmax,0) rotate(4deg)}100%{transform:translate3d(2vmax,-2vmax,0) rotate(-3deg)}}
+  @media(prefers-reduced-motion:reduce){body::before{animation:none}}
+
+  a{color:var(--teal-d)}
+  nav{background:rgba(15,28,29,.55);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--line)}
+  nav ul a{color:#c9d3cd}
+  @media(max-width:980px){nav ul{background:rgba(15,28,29,.96);border-bottom:1px solid var(--line)}}
+  .lang{border-color:var(--line)} .lang span{background:var(--ink);color:#0f1c1d}
+
+  .hero{background:transparent}
+  .hero::after{border-color:rgba(185,163,240,.22)}
+  .hero p.lead{color:#cfd8d2}
+  .eyebrow{background:rgba(255,255,255,.06);border-color:var(--line);color:#dce6e0}
+  .btn{border-radius:999px}
+  .btn.p{background:linear-gradient(135deg,#2bb3a8,#1a9a9f);color:#0b1b1c;box-shadow:0 10px 30px -12px rgba(43,179,168,.6)}
+  .btn.s{border-color:var(--line);background:rgba(255,255,255,.04)}
+  .stats span{color:var(--muted)}
+  .hero-img{border:1px solid var(--line);border-radius:28px}
+  .hero-fig span{background:rgba(15,28,29,.7);backdrop-filter:blur(8px)}
+
+  .alt{background:transparent;border:0}
+  section{padding:96px 0}
+  .kicker{color:var(--teal-d)}
+  .sec-head h2{color:var(--navy)}
+
+  .step,.prio div,.f,figure,.dev,.stack div,.repos a,.sense,.stt,.tx{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 24px 50px -32px rgba(0,0,0,.6)}
+  .f,.stt{background:rgba(255,255,255,.035)}
+  .repos a:hover{border-color:rgba(92,199,192,.5)}
+  .step .n,.f .ic{background:linear-gradient(135deg,#2bb3a8,#1a7f86);color:#0b1b1c}
+  .step .tag,.chip.e32{background:var(--teal-l);color:var(--teal-d)}
+  .chip.e82{background:rgba(185,163,240,.16);color:var(--lilac)}
+  .chip.py{background:rgba(242,190,92,.14);color:#e9c27c}
+  .step + .step::before{background:linear-gradient(90deg,var(--teal),var(--lilac))}
+  .step + .step::after{border-left-color:var(--lilac)}
+  @media(max-width:960px){.step + .step::before{background:linear-gradient(180deg,var(--teal),var(--lilac))}.step + .step::after{border-left-color:transparent;border-top-color:var(--lilac)}}
+  .prio .hi{color:#e98a8a} .prio .mid{color:#e8b86a} .prio .lo{color:#7fcfa0}
+  .sense .big{color:var(--teal-d)}
+  .quote{background:rgba(43,179,168,.08);color:var(--ink);border-left-color:var(--lilac)}
+  .pins th{background:rgba(255,255,255,.04)}
+  .pins td:not(:first-child){color:var(--teal-d)}
+  .reasons li::before{color:var(--lilac)}
+  .vtag{background:rgba(43,179,168,.2);color:var(--teal-d)}
+  figcaption{color:var(--muted)}
+  /* imágenes con fondo blanco: un poco menos de brillo */
+  figure img,.dev img,.hero-img{filter:brightness(.92) saturate(.95)}
+  .figs2 figure img,.diagrams figure img,.versions figure img{background:#e9e6df;filter:brightness(.86) sepia(.06)}
+  .big-shot img,.design figure img,.final img{background:transparent}
+  code{color:#e9c27c}
+
+  .tx-head{background:linear-gradient(135deg,rgba(26,154,159,.85),rgba(26,120,126,.85))}
+  .tx li+li{border-top-color:var(--mist)}
+  .langs span{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--ink)}
+
+  footer{background:rgba(8,18,19,.6);border-top:1px solid var(--line);color:var(--muted)}
+  footer a{color:var(--ink)}
 </style>
 </head>
 <body>
