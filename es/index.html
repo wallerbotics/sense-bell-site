@@ -185,7 +185,11 @@
   .big-shot img{background:var(--teal)}
   .tx{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 48px -28px rgba(0,60,66,.45);overflow:hidden}
   .tx-head{display:flex;align-items:center;gap:10px;background:var(--teal);color:#fff;padding:14px 18px;font-weight:600}
-  .tx-head i{width:9px;height:9px;border-radius:50%;background:#7CFFB2;box-shadow:0 0 0 4px rgba(124,255,178,.25);margin-left:auto}
+  .eq{display:flex;align-items:center;gap:3px;height:22px;margin-left:auto}
+  .eq b{display:block;width:3px;height:30%;border-radius:3px;background:#d7c6ff;animation:eq 1.1s ease-in-out infinite}
+  .eq b:nth-child(1){animation-delay:-.9s}.eq b:nth-child(2){animation-delay:-.6s;background:#c4adff}.eq b:nth-child(3){animation-delay:-.3s;background:#b496ff}.eq b:nth-child(4){animation-delay:-.75s;background:#c4adff}.eq b:nth-child(5){animation-delay:-.45s}
+  @keyframes eq{0%,100%{height:25%}50%{height:100%}}
+  @media(prefers-reduced-motion:reduce){.eq b{animation:none}.eq b:nth-child(2),.eq b:nth-child(4){height:70%}.eq b:nth-child(3){height:100%}}
   .tx ul{list-style:none;margin:0;padding:10px}
   .tx li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 10px;border-radius:12px}
   .tx li+li{border-top:1px solid var(--mist)}
@@ -330,7 +334,7 @@
         <p>El reconocimiento facial lo hace un servidor en Python con OpenCV, NumPy y <code>face_recognition</code>: codifica los rasgos biométricos del rostro y los compara con los visitantes guardados en la base de datos.</p>
         <div class="langs"><span>Español</span><span>English</span><span>Deutsch</span><span>Português</span><span>Français</span><span>+100</span></div>
       </div>
-      <div class="tx" role="img" aria-label="Asistente de reconocimiento de voz"><div class="tx-head">🗣️ Asistente de reconocimiento de voz<i></i></div><ul><li><span class="fl" aria-hidden="true">🇦🇷</span><span class="t">Hola, ¿cómo estás? ¿Todo bien?<small>Español</small></span><time>00:00</time></li><li><span class="fl" aria-hidden="true">🇩🇪</span><span class="t">Guten Tag, auf Wiedersehen.<small>Alemán</small></span><time>00:00</time></li><li><span class="fl" aria-hidden="true">🇺🇸</span><span class="t">Hey, what’s up, is everything all right?<small>Inglés</small></span><time>00:01</time></li><li><span class="fl" aria-hidden="true">🇧🇷</span><span class="t">Você sabe falar português?<small>Portugués</small></span><time>00:01</time></li><li><span class="fl" aria-hidden="true">🇫🇷</span><span class="t">Merci beaucoup, mon chien.<small>Francés</small></span><time>00:01</time></li></ul></div>
+      <div class="tx" role="img" aria-label="Asistente de reconocimiento de voz"><div class="tx-head">🗣️ Asistente de reconocimiento de voz<span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span></div><ul><li><span class="fl" aria-hidden="true">🇦🇷</span><span class="t">Hola, ¿cómo estás? ¿Todo bien?<small>Español</small></span><time>00:00</time></li><li><span class="fl" aria-hidden="true">🇩🇪</span><span class="t">Guten Tag, auf Wiedersehen.<small>Alemán</small></span><time>00:00</time></li><li><span class="fl" aria-hidden="true">🇺🇸</span><span class="t">Hey, what’s up, is everything all right?<small>Inglés</small></span><time>00:01</time></li><li><span class="fl" aria-hidden="true">🇧🇷</span><span class="t">Você sabe falar português?<small>Portugués</small></span><time>00:01</time></li><li><span class="fl" aria-hidden="true">🇫🇷</span><span class="t">Merci beaucoup, mon chien.<small>Francés</small></span><time>00:01</time></li></ul></div>
     </div>
   </div>
 </section>
